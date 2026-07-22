@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<script src="https://cdn.shopify.com/shopifycloud/app-bridge.js" data-api-key="6e301b2c55e10e61dd731976cef18a32"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wizard Magic Shop — Sync dashboard</title>
+<style>
+  :root{
+    --accent:#7c5cff;--accent-soft:#efedff;--gold:#c9a24b;
+    --bg:#f6f5fb;--panel:#fff;--line:#e6e2f3;--text:#191530;--text-2:#5f5a7c;--text-3:#8b86a6;
+    --ok:#1a9e5f;--ok-soft:#e4f6ec;--warn:#b7791f;--warn-soft:#faf0dc;--crit:#d64545;
+    --shadow:0 1px 2px rgba(30,20,70,.05),0 10px 30px rgba(30,20,70,.06);--radius:14px;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --accent:#9184ff;--accent-soft:#211d3b;--bg:#0c0a15;--panel:#161327;--line:#2b2544;
+    --text:#ecebf7;--text-2:#a7a1c8;--text-3:#736d95;--ok:#3ecb7f;--ok-soft:#122a1e;
+    --warn:#e0a13a;--warn-soft:#2c2211;--crit:#ec6a6c;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.4);
+  }}
+  :root[data-theme="dark"]{
+    --accent:#9184ff;--accent-soft:#211d3b;--bg:#0c0a15;--panel:#161327;--line:#2b2544;
+    --text:#ecebf7;--text-2:#a7a1c8;--text-3:#736d95;--ok:#3ecb7f;--ok-soft:#122a1e;
+    --warn:#e0a13a;--warn-soft:#2c2211;--crit:#ec6a6c;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.4);
+  }
+  :root[data-theme="light"]{
+    --accent:#7c5cff;--accent-soft:#efedff;--bg:#f6f5fb;--panel:#fff;--line:#e6e2f3;
+    --text:#191530;--text-2:#5f5a7c;--text-3:#8b86a6;--ok:#1a9e5f;--ok-soft:#e4f6ec;
+    --warn:#b7791f;--warn-soft:#faf0dc;--crit:#d64545;--shadow:0 1px 2px rgba(30,20,70,.05),0 10px 30px rgba(30,20,70,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto;padding:30px 22px 56px}
+  header{display:flex;align-items:center;gap:15px;margin-bottom:26px;flex-wrap:wrap}
+  .mark{width:50px;height:50px;border-radius:13px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+  .logo-img{width:50px;height:50px;border-radius:13px;object-fit:cover;box-shadow:var(--shadow)}
+  .brand h1{margin:0;font-size:19px;font-weight:650;letter-spacing:.2px}
+  .brand p{margin:2px 0 0;color:var(--text-2);font-size:13px}
+  .health{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--ok-soft);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);padding:8px 14px;border-radius:999px;font-weight:600;font-size:13px}
+  .health .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}
+  .tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 17px;box-shadow:var(--shadow)}
+  .tile .v{font-size:29px;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+  .tile .l{color:var(--text-2);font-size:12.5px;margin-top:3px}
+  .tile .s{color:var(--gold);font-size:11.5px;margin-top:7px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .cols{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:6px 18px 12px;box-shadow:var(--shadow)}
+  .card h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.9px;color:var(--text-3);margin:16px 0 4px;font-weight:650}
+  .row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .chip{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:7px;background:var(--accent-soft);color:var(--accent);white-space:nowrap;min-width:78px;text-align:center}
+  .row .desc{flex:1;font-size:13.5px}
+  .row .t{color:var(--text-3);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .att .row{align-items:flex-start}
+  .sev{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+  .att .desc b{font-weight:650}.att .desc.none{color:var(--text-2)}
+  a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+  .btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;font-size:13.5px;text-decoration:none}
+  .btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--text)}
+  .foot{margin-top:22px;color:var(--text-3);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-variant-numeric:tabular-nums}
+  @media(max-width:720px){.tiles{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+</style></head>
+<body><div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">
+  <svg viewBox="0 0 40 40" width="30" height="30">
+    <path d="M12 27h16l-1.6-14c-.2-1.9-1.3-3-6.4-3s-6.2 1.1-6.4 3z" fill="var(--accent)"/>
+    <rect x="8" y="26" width="24" height="4.4" rx="2.2" fill="var(--accent)"/>
+    <path d="M30 8l1.1 2.4 2.4 1.1-2.4 1.1L30 15l-1.1-2.4-2.4-1.1 2.4-1.1z" fill="var(--gold)"/>
+    <circle cx="11.5" cy="14.5" r="1.3" fill="var(--gold)"/>
+  </svg>
+</div>
+    <div class="brand"><h1>Wizard Magic Shop</h1><p>Murphy's Magic → Shopify Sync</p></div>
+    <div class="health"><span class="dot"></span>Awaiting first sync</div>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><div class="v">0</div><div class="l">Physical products synced</div><div class="s">awaiting first sync</div></div>
+    <div class="tile"><div class="v">0</div><div class="l">Digital downloads synced</div><div class="s">awaiting first sync</div></div>
+    <div class="tile"><div class="v">0</div><div class="l">Drop-ship orders forwarded</div><div class="s">to Murphy's</div></div>
+    <div class="tile"><div class="v">—</div><div class="l">Stock last refreshed</div><div class="s">every 2 hours</div></div>
+  </div>
+
+  <div class="cols">
+    <div class="card"><h2>Recent syncs</h2><div class="row"><span class="desc" style="color:var(--text-2)">No runs yet — the first sync will populate this.</span></div></div>
+    <div class="card att"><h2>Needs your attention</h2><div class="row"><span class="desc none">Nothing needs your attention right now.</span></div></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="https://github.com/wizparty/murphys-shopify/actions/workflows/sync.yml">▶ Run a sync now</a>
+    <a class="btn ghost" href="https://github.com/wizparty/murphys-shopify/actions">View live logs</a>
+    <a class="btn ghost" href="https://admin.shopify.com/store/wizardsmagicshop/products">Open in Shopify</a>
+  </div>
+
+  <div class="foot">
+    <span>Last run: none yet</span>
+    <span>Updated 2026-07-22 17:48 UTC · auto-refreshes on every sync</span>
+  </div>
+</div></body></html>
